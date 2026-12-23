@@ -18,6 +18,7 @@ const ACTION_LABELS: Record<string, Record<string, string>> = {
     access: "Accès au Data hub",
     import: "Envoyer des imports",
     "import-read": "Consulter les imports",
+    "import-retry": "Relancer les imports en échec",
   },
   ago: { access: "Accès à AGO", admin: "Administration" },
 };

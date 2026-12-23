@@ -75,6 +75,7 @@ describe("access tokens", () => {
         "datahub:access",
         "datahub:import",
         "datahub:import-read",
+        "datahub:import-retry",
         "ago:access",
         "ago:admin",
         "ago:print",
@@ -397,7 +398,7 @@ describe("access tokens", () => {
     });
 
     expect(claims[ACCESS_CLAIM]).toEqual({
-      [orgB.organizationId]: ["datahub:access", "datahub:import", "datahub:import-read"],
+      [orgB.organizationId]: ["datahub:access", "datahub:import", "datahub:import-read", "datahub:import-retry"],
     });
   });
 
@@ -415,7 +416,7 @@ describe("access tokens", () => {
     const payload = await verifyJwt(refreshed.body.access_token, RESOURCE);
 
     expect(payload[ACCESS_CLAIM]).toEqual({
-      [organizationId]: ["datahub:access", "datahub:import", "datahub:import-read"],
+      [organizationId]: ["datahub:access", "datahub:import", "datahub:import-read", "datahub:import-retry"],
     });
   });
 

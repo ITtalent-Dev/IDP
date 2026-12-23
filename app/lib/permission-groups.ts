@@ -19,7 +19,9 @@ interface GroupDefinition {
 const UNGROUPED_LABEL = "Autres permissions";
 
 const APP_ACTION_GROUPS: Record<string, GroupDefinition[]> = {
-  datahub: [{ label: "Imports", actions: { import: "Envoyer", "import-read": "Consulter" } }],
+  datahub: [
+    { label: "Imports", actions: { import: "Envoyer", "import-read": "Consulter", "import-retry": "Relancer" } },
+  ],
   ago: [{ label: "Administration", actions: { admin: "Administrer AGO" } }],
 };
 

@@ -212,7 +212,7 @@ Exemple de contenu pour le Data hub :
   "https://mondomaine.fr/org_name": "Acme",
   "https://mondomaine.fr/org_count": 1,
   "https://mondomaine.fr/access": {
-    "org_acme": ["datahub:access", "datahub:import", "datahub:import-read", "ago:access"]
+    "org_acme": ["datahub:access", "datahub:import", "datahub:import-read", "datahub:import-retry", "ago:access"]
   }
 }
 ```
@@ -224,7 +224,7 @@ Garanties :
 - **Pas d'accès, pas de jeton** : si aucune organisation ne donne `access` dans au moins un module, l'endpoint de jeton répond `403 access_denied` et n'émet rien. C'est vrai aussi au renouvellement : retirer un membre, changer un rôle, réduire les applications autorisées d'une organisation ou suspendre un utilisateur prend effet en une durée de vie de jeton d'accès.
 - **Jetons machine à machine** (sans utilisateur) : aucun claim personnalisé, sauf pour les connecteurs (voir [Connecteurs](#connecteurs)).
 - **Sessions d'impersonation** : jamais de jeton de renouvellement.
-- Catalogue des permissions par application : `datahub: access, import, import-read` et `ago: access, admin, print` ([shared/permissions.ts](shared/permissions.ts)). `access` ouvre ou refuse chaque application séparément : un rôle peut avoir accès à l'App sans avoir accès au Data hub. Une organisation n'apparaît dans le jeton d'une application que si l'utilisateur y a `access`, donc les autres actions de cette application en dépendent. L'éditeur de rôles coche `access` dès qu'une autre action de la même application est cochée et décoche les autres actions quand `access` est décoché ; le serveur ajoute `access` à l'enregistrement d'un rôle personnalisé. Les actions hors catalogue (par exemple un ancien `export`) sont ignorées dans les jetons et retirées à l'enregistrement.
+- Catalogue des permissions par application : `datahub: access, import, import-read, import-retry` et `ago: access, admin, print` ([shared/permissions.ts](shared/permissions.ts)). `access` ouvre ou refuse chaque application séparément : un rôle peut avoir accès à l'App sans avoir accès au Data hub. Une organisation n'apparaît dans le jeton d'une application que si l'utilisateur y a `access`, donc les autres actions de cette application en dépendent. L'éditeur de rôles coche `access` dès qu'une autre action de la même application est cochée et décoche les autres actions quand `access` est décoché ; le serveur ajoute `access` à l'enregistrement d'un rôle personnalisé. Les actions hors catalogue (par exemple un ancien `export`) sont ignorées dans les jetons et retirées à l'enregistrement.
 
 ### Révocation des jetons de renouvellement
 
@@ -288,7 +288,7 @@ Ajouter un type de machine revient à ajouter une ligne à `CONNECTOR_KINDS`, à
 ### Permissions
 
 - Ressource d'organisation `connector` : `create` (« Créer / appairer »), `update` (« Renommer »), `delete` (« Révoquer »). Le gérant les a par défaut ; il peut les donner à d'autres membres avec un rôle personnalisé (page Rôles).
-- Permission d'application `datahub:import` : c'est la seule que porte un jeton de connecteur d'import. Le gérant l'a aussi, pour pouvoir importer à la main ; elle suit le plafond `apps` de l'organisation comme les autres permissions d'application. `datahub:import-read` (consulter l'historique et l'état des imports) est une permission distincte, jamais portée par un connecteur.
+- Permission d'application `datahub:import` : c'est la seule que porte un jeton de connecteur d'import. Le gérant l'a aussi, pour pouvoir importer à la main ; elle suit le plafond `apps` de l'organisation comme les autres permissions d'application. `datahub:import-read` (consulter l'historique et l'état des imports) et `datahub:import-retry` (relancer ce qui a échoué) sont des permissions distinctes, jamais portées par un connecteur.
 - Un poste d'impression porte uniquement `ago:print`. AGO l'accepte sur ses routes de codes-barres et le refuse partout ailleurs.
 - Aucun jeton n'est émis si le connecteur est révoqué, si l'organisation a été supprimée ou si elle n'a plus accès à l'application de son type (`403 access_denied`). Un connecteur ne peut jamais demander de jeton pour une autre ressource (`400 invalid_target`) ni d'autres scopes (`400 invalid_scope`).
 
