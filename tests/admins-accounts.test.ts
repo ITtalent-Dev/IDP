@@ -165,7 +165,7 @@ describe("impersonation", () => {
 
     expect(payload[IMPERSONATED_BY_CLAIM]).toBe(admin.id);
     expect(payload[ACCESS_CLAIM]).toEqual({
-      [org.organizationId]: ["datahub:access", "datahub:import", "datahub:import-read"],
+      [org.organizationId]: ["datahub:access", "datahub:import", "datahub:import-read", "datahub:import-retry"],
     });
     expect(payload.sub).toBe(owner!.id);
 

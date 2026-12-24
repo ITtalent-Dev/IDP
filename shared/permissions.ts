@@ -1,7 +1,7 @@
 import { createAccessControl } from "better-auth/plugins/access";
 
 export const APP_PERMISSIONS = {
-  datahub: ["access", "import", "import-read"],
+  datahub: ["access", "import", "import-read", "import-retry"],
   ago: ["access", "admin", "print"],
 } as const;
 
@@ -35,7 +35,7 @@ export const owner = ac.newRole({
   invitation: ["create", "cancel"],
   ac: ["create", "read", "update", "delete"],
   connector: ["create", "update", "delete"],
-  datahub: ["access", "import", "import-read"],
+  datahub: ["access", "import", "import-read", "import-retry"],
   ago: ["access", "admin", "print"],
 });
 
